@@ -32,3 +32,4 @@ skills*.json
 
 # Ignore Claude skills directory
 .claude/skills/
+.scripts/
