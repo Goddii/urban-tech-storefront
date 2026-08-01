@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}Your Bag | Urban Fit{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
+  <header>
+    <h1 class="font-display text-5xl uppercase leading-none tracking-tight sm:text-6xl">Your Bag</h1>
+    <p class="mt-3 text-sm text-mist">
+      {% if lines %}{{ lines | length }} item{{ "s" if lines | length != 1 else "" }} in your bag{% else %}It's empty in here{% endif %}
+    </p>
+  </header>
+
+  {% if lines %}
+  <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_380px]">
+    <!-- Line items -->
+    <div class="border-t border-line">
+      {% for line in lines %}
+      <article class="grid grid-cols-[88px_1fr_auto] gap-4 border-b border-line py-6 sm:grid-cols-[110px_1fr_auto]">
+        <a href="{{ url_for('products.detail', slug=line.slug) }}" class="block aspect-[4/5] overflow-hidden bg-tan">
+          <img src="{{ line.image }}" alt="{{ line.name }}" width="440" height="550" loading="lazy" class="h-full w-full object-cover" onerror="imgFallback(this)">
+        </a>
+        <div class="flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-display text-base uppercase tracking-wide sm:text-lg">
+                <a href="{{ url_for('products.detail', slug=line.slug) }}" class="transition-colors hover:text-cocoa">{{ line.name }}</a>
+              </h2>
+              <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-mist">Size: {{ line.size }}</p>
+            </div>
+            <p class="text-sm font-semibold">{{ (line.price * line.qty) | money }}</p>
+          </div>
+          <div class="mt-auto flex items-center gap-4 pt-4">
+            <div class="flex items-center border border-ink/25" aria-label="Quantity for {{ line.name }}">
+              <form action="{{ url_for('cart.update', key=line.key) }}" method="post">
+                <input type="hidden" name="qty" value="{{ line.qty - 1 }}">
+                <button type="submit" class="qty-btn" {% if line.qty <= 1 %}disabled{% endif %} aria-label="Decrease quantity">{{ icon("minus", "h-4 w-4") }}</button>
+              </form>
+              <span class="w-10 text-center text-sm font-semibold">{{ line.qty }}</span>
+              <form action="{{ url_for('cart.update', key=line.key) }}" method="post">
+                <input type="hidden" name="qty" value="{{ line.qty + 1 }}">
+                <button type="submit" class="qty-btn" aria-label="Increase quantity">{{ icon("plus", "h-4 w-4") }}</button>
+              </form>
+            </div>
+            <form action="{{ url_for('cart.remove', key=line.key) }}" method="post">
+              <button type="submit" class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-mist transition-colors hover:text-cocoa" aria-label="Remove {{ line.name }}">
+                {{ icon("trash", "h-4 w-4") }} Remove
+              </button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Summary -->
+    <aside class="h-fit border border-line bg-paper p-6 sm:p-8">
+      <h2 class="font-display text-2xl uppercase tracking-wide">Order Summary</h2>
+      <dl class="mt-6 space-y-3 text-sm">
+        <div class="flex items-center justify-between">
+          <dt class="text-mist">Subtotal</dt>
+          <dd class="font-semibold">{{ subtotal | money }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-mist">Shipping</dt>
+          <dd class="font-semibold">
+            {% if shipping == 0 %}
+              <span class="text-cocoa">Free</span>
+            {% else %}
+              {{ shipping | money }}
+            {% endif %}
+          </dd>
+        </div>
+        {% if shipping > 0 %}
+        <p class="rounded-sm bg-tan/60 px-3 py-2 text-xs text-mist">
+          Add {{ (75 - subtotal) | money }} more for free shipping.
+        </p>
+        {% endif %}
+        <div class="flex items-center justify-between border-t border-line pt-4">
+          <dt class="text-[11px] font-bold uppercase tracking-[0.18em]">Total</dt>
+          <dd class="font-display text-2xl">{{ total | money }}</dd>
+        </div>
+      </dl>
+      <button type="button" class="btn btn-dark mt-6 w-full" data-checkout>
+        Checkout {{ icon("arrow-right", "h-4 w-4 arrow") }}
+      </button>
+      <a href="{{ url_for('products.shop') }}" class="mt-4 block text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-mist underline-offset-4 hover:underline">
+        Continue Shopping
+      </a>
+      <p class="mt-6 flex items-center justify-center gap-2 border-t border-line pt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-mist">
+        {{ icon("lock", "h-4 w-4") }} Secure checkout
+      </p>
+    </aside>
+  </div>
+  {% else %}
+  <!-- Empty state -->
+  <div class="mt-10 flex flex-col items-center border border-dashed border-line py-20 text-center">
+    <span class="flex h-16 w-16 items-center justify-center border border-ink/15 bg-tan">
+      {{ icon("bag", "h-7 w-7") }}
+    </span>
+    <h2 class="mt-6 font-display text-3xl uppercase">Your Bag Is Empty</h2>
+    <p class="mt-2 max-w-sm text-sm text-mist">Your future favorite pieces are waiting. Start with the fresh drops.</p>
+    <a href="{{ url_for('products.shop', tag='new') }}" class="btn btn-dark mt-8">
+      Shop New In {{ icon("arrow-right", "h-4 w-4 arrow") }}
+    </a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Demo checkout: no payment integration in this build.
+  document.querySelector("[data-checkout]")?.addEventListener("click", () => {
+    showToast("Checkout is a demo in this build. Payment comes later.");
+  });
+</script>
+{% endblock %}

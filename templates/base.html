@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Urban Fit. Streetwear essentials for men and women. New drops weekly, free shipping over ${{ free_shipping_threshold }}.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <script>
+    // Early image fallback: covers CDN misses that fail before main.js loads.
+    window.imgFallback = function (img) {
+      var src = (img && img.src) || "";
+      if (src.indexOf("picsum.photos") !== -1) return;
+      img.onerror = null;
+      img.src = "https://picsum.photos/seed/" +
+        (img.alt || "urbanfit").toLowerCase().replace(/\s+/g, "-") + "/900/900";
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F6F4F2",
+            tan: "#EADCCF",
+            sand: "#D9B48F",
+            cocoa: "#8F5A26",
+            ink: "#17150F",
+            mist: "#55514A",
+            paper: "#FFFFFF",
+            line: "#E3DDD4",
+          },
+          fontFamily: {
+            display: ["Anton", "sans-serif"],
+            body: ['"Hanken Grotesk"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-cream font-body text-ink antialiased">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% include "partials/nav.html" %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.URBAN = {
+      addUrl: "{{ url_for('cart.add') }}",
+      cartUrl: "{{ url_for('cart.view') }}",
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

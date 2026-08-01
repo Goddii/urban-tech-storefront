@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/product_card.html" import product_card %}
+
+{% block title %}Shop All | Urban Fit{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
+  <!-- Header -->
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-mist">
+        {{ "Search" if query else "Shop" }} {% if active_category %}/ {{ active_category }}{% elif active_tag %}/ {{ active_tag }}{% elif active_sale %}/ Sale{% endif %}
+      </p>
+      <h1 class="mt-2 font-display text-5xl uppercase leading-none tracking-tight sm:text-6xl">
+        {% if active_category %}{{ active_category }}{% elif active_tag == "new" %}New In{% elif active_tag == "bestseller" %}Best Sellers{% elif active_sale %}Sale{% else %}All Products{% endif %}
+      </h1>
+      <p class="mt-3 text-sm text-mist">{{ products | length }} item{{ "s" if products | length != 1 else "" }}</p>
+    </div>
+    {% if query %}
+      <a href="{{ url_for('products.shop') }}" class="link-arrow shrink-0 text-sm">
+        Clear search {{ icon("close", "h-4 w-4") }}
+      </a>
+    {% endif %}
+  </header>
+
+  <!-- Filter pills + sort -->
+  <div class="mt-8 flex flex-col gap-4 border-y border-line py-4 lg:flex-row lg:items-center lg:justify-between">
+    <div class="scroll-x flex gap-2 overflow-x-auto pb-1">
+      {% set pills = [
+        ("All", url_for('products.shop')),
+        ("New In", url_for('products.shop', tag='new')),
+        ("Men", url_for('products.shop', category='men')),
+        ("Women", url_for('products.shop', category='women')),
+        ("Accessories", url_for('products.shop', category='accessories')),
+        ("Sale", url_for('products.shop', sale='1'))
+      ] %}
+      {% for label, href in pills %}
+        {% set active = (label == "All" and not active_category and not active_tag and not active_sale) or (label == "New In" and active_tag == "new") or (label == "Men" and active_category == "men") or (label == "Women" and active_category == "women") or (label == "Accessories" and active_category == "accessories") or (label == "Sale" and active_sale) %}
+        <a href="{{ href }}" class="pill {{ 'pill-active' if active else '' }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    <form method="get" class="flex shrink-0 items-center gap-3" data-sort-form>
+      {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+      {% if active_tag %}<input type="hidden" name="tag" value="{{ active_tag }}">{% endif %}
+      {% if active_sale %}<input type="hidden" name="sale" value="1">{% endif %}
+      {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+      <label for="sort" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-mist">Sort</label>
+      <div class="relative">
+        <select id="sort" name="sort" class="appearance-none border border-ink/20 bg-cream py-2 pl-3 pr-9 text-sm font-medium outline-none transition-colors hover:border-ink focus:border-ink" data-sort-select>
+          {% for s in sorts %}
+            <option value="{{ s.value }}" {% if s.value == active_sort %}selected{% endif %}>{{ s.label }}</option>
+          {% endfor %}
+        </select>
+        <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-mist">{{ icon("chevron-down", "h-4 w-4") }}</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Grid -->
+  {% if products %}
+    <div class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+      {% for product in products %}
+        {{ product_card(product, loop.index0) }}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="mt-16 flex flex-col items-center py-16 text-center">
+      <span class="flex h-16 w-16 items-center justify-center border border-ink/15 bg-tan">
+        {{ icon("search", "h-7 w-7") }}
+      </span>
+      <h2 class="mt-6 font-display text-3xl uppercase">Nothing Here</h2>
+      <p class="mt-2 max-w-sm text-sm text-mist">We couldn't find anything matching your search. Try a different term or browse the full catalog.</p>
+      <a href="{{ url_for('products.shop') }}" class="btn btn-dark mt-8">
+        Browse All {{ icon("arrow-right", "h-4 w-4 arrow") }}
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

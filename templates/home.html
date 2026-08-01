@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/product_card.html" import product_card %}
+
+{% block title %}Urban Fit | Summer Essentials Drop{% endblock %}
+
+{% block content %}
+<!-- ============ HERO ============ -->
+<section class="grid grid-cols-2 lg:grid-cols-12" aria-label="New collection hero">
+  <div class="col-span-2 flex min-h-[440px] flex-col justify-center px-5 py-10 sm:px-10 sm:py-14 lg:col-span-6 lg:min-h-[720px] lg:px-14 xl:px-20">
+    <p class="eyebrow flex items-center gap-3 text-mist">
+      <span class="h-px w-6 bg-mist/50" aria-hidden="true"></span>
+      New Collection
+      <span class="h-px w-6 bg-mist/50" aria-hidden="true"></span>
+    </p>
+
+    <h1 class="mt-6 font-display leading-[0.92] tracking-tight">
+      <span class="block text-6xl text-ink sm:text-7xl xl:text-8xl">SUMMER</span>
+      <span class="block text-6xl text-cocoa sm:text-7xl xl:text-8xl">ESSENTIALS</span>
+    </h1>
+
+    <p class="mt-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
+      <span class="h-px w-6 bg-ink/40" aria-hidden="true"></span>
+      Drop 01 Now Live
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center gap-4">
+      <a href="{{ url_for('products.shop', tag='new') }}" class="btn btn-dark">
+        Shop Now {{ icon("arrow-right", "h-4 w-4 arrow") }}
+      </a>
+      <a href="{{ url_for('products.shop') }}" class="btn btn-ghost">Browse All</a>
+    </div>
+  </div>
+
+  <div class="relative col-span-2 h-[420px] sm:h-[540px] lg:col-span-6 lg:h-auto lg:min-h-[720px]">
+    <img
+      src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=80"
+      alt="Two models in streetwear against a concrete wall"
+      fetchpriority="high"
+      width="1400"
+      height="1750"
+      class="absolute inset-0 h-full w-full object-cover object-top"
+      onerror="imgFallback(this)"
+    >
+    <!-- Circular promo badge -->
+    <div class="absolute right-4 top-4 flex items-center justify-center sm:right-6 sm:top-6">
+      <span class="spin-slow absolute inset-0 rounded-full border border-dashed border-ink/40" aria-hidden="true"></span>
+      <div class="relative z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-ink/20 bg-tan text-center sm:h-32 sm:w-32">
+        <span class="text-[9px] font-semibold uppercase tracking-[0.22em] text-ink">Up to</span>
+        <span class="font-display text-4xl leading-none text-ink sm:text-5xl">50%</span>
+        <span class="text-[9px] font-semibold uppercase tracking-[0.22em] text-ink">Off</span>
+      </div>
+    </div>
+    <div class="absolute bottom-4 left-4 hidden items-center gap-2 border border-cream/40 bg-ink/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-cream backdrop-blur-sm sm:flex">
+      {{ icon("tag", "h-3.5 w-3.5") }} Summer Drop 01
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee border-y border-ink/10 bg-ink py-3 text-cream" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+    <span class="marquee-group">
+      <span class="marquee-item">Summer Essentials</span>
+      <span class="marquee-item text-sand">Free Shipping Over $75</span>
+      <span class="marquee-item">Up To 50% Off Select Styles</span>
+      <span class="marquee-item text-sand">New Drop Every Friday</span>
+      <span class="marquee-item">Built To Last</span>
+    </span>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ============ FEATURE BAR ============ -->
+<section class="border-b border-line bg-tan/40" aria-label="Store features">
+  <div class="mx-auto grid max-w-[1440px] grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
+    {% set features = [
+      ("flame", "Trending Now", "Hot Right Now"),
+      ("star", "Best Sellers", "Top Picks"),
+      ("package", "New Arrivals", "New Styles Added"),
+      ("truck", "Fast Delivery", "Across The World")
+    ] %}
+    {% for name, label, sub in features %}
+    <div class="flex items-start gap-3 px-4 py-6 sm:px-6 md:py-8">
+      <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-ink/15 bg-cream">
+        {{ icon(name, "h-5 w-5") }}
+      </span>
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em]">{{ label }}</p>
+        <p class="mt-1 text-xs text-mist">{{ sub }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="featured-heading">
+  <div class="flex items-end justify-between gap-6">
+    <div>
+      <h2 id="featured-heading" class="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">Fresh Drops</h2>
+      <p class="mt-3 max-w-md text-sm leading-relaxed text-mist">The latest additions to the rotation, straight from the floor. New silhouettes every week.</p>
+    </div>
+    <a href="{{ url_for('products.shop', tag='new') }}" class="link-arrow hidden shrink-0 sm:inline-flex">
+      View All {{ icon("arrow-right", "h-4 w-4 arrow") }}
+    </a>
+  </div>
+
+  <div class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+    {% for product in featured[:8] %}
+      {{ product_card(product, loop.index0) }}
+    {% endfor %}
+  </div>
+
+  <div class="mt-10 sm:hidden">
+    <a href="{{ url_for('products.shop') }}" class="btn btn-dark w-full">View All</a>
+  </div>
+</section>
+
+<!-- ============ PROMO BANNERS ============ -->
+<section class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10" aria-label="Promotions">
+  <div class="grid gap-4 md:grid-cols-2">
+    <a href="{{ url_for('products.shop', sale='1') }}" class="group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-ink p-7 sm:min-h-[320px] sm:p-10" data-reveal>
+      <span class="flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 text-cream">
+        {{ icon("tag", "h-5 w-5") }}
+      </span>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-cream/60">Limited Time Offer</p>
+        <p class="mt-2 font-display text-5xl uppercase leading-none text-sand sm:text-6xl">Up To 50% Off</p>
+        <span class="mt-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cream">
+          Shop The Sale
+          <span class="transition-transform duration-300 group-hover:translate-x-1">{{ icon("arrow-right", "h-4 w-4") }}</span>
+        </span>
+      </div>
+    </a>
+
+    <a href="{{ url_for('products.shop') }}" class="group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-tan p-7 sm:min-h-[320px] sm:p-10" data-reveal>
+      <span class="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 text-ink">
+        {{ icon("globe", "h-5 w-5") }}
+      </span>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-mist">Free Shipping Worldwide</p>
+        <p class="mt-2 font-display text-4xl uppercase leading-none text-ink sm:text-5xl">On Orders Over $75</p>
+        <span class="mt-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink">
+          Start Shopping
+          <span class="transition-transform duration-300 group-hover:translate-x-1">{{ icon("arrow-right", "h-4 w-4") }}</span>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ SHOP THE LOOK ============ -->
+<section class="mt-16 sm:mt-20" aria-labelledby="looks-heading">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+    <div class="flex items-end justify-between gap-6">
+      <h2 id="looks-heading" class="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">Shop The Look</h2>
+      <a href="{{ url_for('products.shop') }}" class="link-arrow hidden shrink-0 sm:inline-flex">
+        View More {{ icon("arrow-right", "h-4 w-4 arrow") }}
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-x relative mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-10">
+    {% for look in looks %}
+    <a href="{{ url_for('products.detail', slug=look.slug) }}" class="group w-[240px] shrink-0 snap-start sm:w-[300px]" data-reveal>
+      <div class="relative aspect-[3/4] overflow-hidden bg-tan">
+        <img
+          src="{{ look.image }}"
+          alt="{{ look.name }}"
+          loading="lazy"
+          width="900"
+          height="1200"
+          class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          onerror="imgFallback(this)"
+        >
+        <span class="absolute left-3 top-3 bg-cream/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-ink backdrop-blur-sm">{{ look.title }}</span>
+      </div>
+      <div class="mt-3 flex items-center justify-between">
+        <p class="font-display text-sm uppercase tracking-wide">{{ look.name }}</p>
+        <span class="text-ink transition-transform duration-300 group-hover:translate-x-1">{{ icon("arrow-right", "h-4 w-4") }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section class="mt-16 border-t border-line bg-tan/40 sm:mt-20" aria-label="Store policies">
+  <div class="mx-auto grid max-w-[1440px] grid-cols-2 md:grid-cols-4">
+    {% set trust = [
+      ("shield", "Secure Payment", "100% Protected"),
+      ("headphones", "24/7 Support", "We're Here To Help"),
+      ("refresh", "Easy Returns", "30 Day Returns"),
+      ("medal", "Premium Quality", "Best Quality Products")
+    ] %}
+    {% for name, label, sub in trust %}
+    <div class="flex items-center gap-3 border-b border-line px-4 py-6 sm:px-6 md:border-b-0 md:py-8">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center border border-ink/15 bg-cream">
+        {{ icon(name, "h-5 w-5") }}
+      </span>
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em]">{{ label }}</p>
+        <p class="mt-1 text-xs text-mist">{{ sub }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

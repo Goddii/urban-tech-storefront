@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/product_card.html" import product_card %}
+
+{% block title %}{{ product.name }} | Urban Fit{% endblock %}
+
+{% set on_sale = product.compare_at %}
+{% set sizes = product.sizes or ["One Size"] %}
+
+{% block content %}
+<section class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-mist" aria-label="Breadcrumb">
+    <a href="{{ url_for('main.home') }}" class="transition-colors hover:text-ink">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ url_for('products.shop', category=product.category) }}" class="transition-colors hover:text-ink">{{ product.category }}</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-ink">{{ product.name }}</span>
+  </nav>
+
+  <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <!-- Gallery -->
+    <div>
+      <div class="relative aspect-square overflow-hidden bg-tan">
+        <img
+          id="gallery-main"
+          src="{{ product.image }}"
+          alt="{{ product.name }}"
+          width="1000"
+          height="1000"
+          class="h-full w-full object-cover"
+          onerror="imgFallback(this)"
+        >
+        {% if "new" in (product.tags or []) %}
+          <span class="absolute left-4 top-4 bg-ink px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cream">New</span>
+        {% elif on_sale %}
+          <span class="absolute left-4 top-4 bg-cocoa px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cream">Sale</span>
+        {% endif %}
+      </div>
+      {% if (product.gallery or []) | length > 1 %}
+      <div class="mt-3 flex gap-3">
+        {% for img in product.gallery[:4] %}
+        <button type="button" data-thumb data-src="{{ img }}" class="thumb {{ 'thumb-active' if loop.first else '' }}" aria-label="View image {{ loop.index }}">
+          <img src="{{ img }}" alt="" width="200" height="200" loading="lazy" class="h-full w-full object-cover" onerror="imgFallback(this)">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Details -->
+    <div class="flex flex-col">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-mist">{{ product.type }}</p>
+      <h1 class="mt-2 font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">{{ product.name }}</h1>
+
+      <p class="mt-4 flex items-baseline gap-3">
+        <span class="text-xl font-bold">{{ product.price | money }}</span>
+        {% if on_sale %}<s class="text-base text-mist">{{ on_sale | money }}</s>{% endif %}
+      </p>
+
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-mist">{{ product.blurb }}</p>
+
+      <!-- Size selector -->
+      <div class="mt-8">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em]">Size</p>
+          <a href="#" class="text-[11px] font-medium text-mist underline-offset-2 hover:underline" data-size-guide>Size Guide</a>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2" data-size-group role="radiogroup" aria-label="Select size">
+          {% for size in sizes %}
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-size="{{ size }}"
+            class="size-btn"
+          >{{ size }}</button>
+          {% endfor %}
+        </div>
+        <p id="size-error" class="mt-2 hidden text-xs font-medium text-cocoa">Please select a size.</p>
+      </div>
+
+      <!-- Add to bag -->
+      <form id="add-form" class="mt-6" data-add-form action="{{ url_for('cart.add') }}" method="post">
+        <input type="hidden" name="slug" value="{{ product.slug }}">
+        <input type="hidden" name="size" id="selected-size" value="">
+        <div class="flex gap-3">
+          <div class="flex items-center border border-ink/25" data-qty aria-label="Quantity">
+            <button type="button" class="qty-btn" data-qty-minus aria-label="Decrease quantity">{{ icon("minus", "h-4 w-4") }}</button>
+            <input id="qty" name="qty" type="number" value="1" min="1" max="99" class="w-12 border-0 bg-transparent text-center text-sm font-semibold outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+            <button type="button" class="qty-btn" data-qty-plus aria-label="Increase quantity">{{ icon("plus", "h-4 w-4") }}</button>
+          </div>
+          <button type="submit" class="btn btn-dark flex-1">
+            Add To Bag {{ icon("bag", "h-4 w-4 arrow") }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Trust mini strip -->
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 text-[11px] font-medium uppercase tracking-[0.14em] text-mist">
+        <span class="flex items-center gap-2">{{ icon("lock", "h-4 w-4") }} Secure Checkout</span>
+        <span class="flex items-center gap-2">{{ icon("refresh", "h-4 w-4") }} 30 Day Returns</span>
+        <span class="flex items-center gap-2">{{ icon("truck", "h-4 w-4") }} Free Over $75</span>
+      </div>
+
+      <!-- Accordions -->
+      <div class="mt-8 border-t border-line">
+        <details class="group border-b border-line" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[11px] font-bold uppercase tracking-[0.18em] [&::-webkit-details-marker]:hidden">
+            Description
+            <span class="transition-transform duration-300 group-open:rotate-180">{{ icon("chevron-down", "h-4 w-4") }}</span>
+          </summary>
+          <p class="pb-5 text-sm leading-relaxed text-mist">{{ product.description }}</p>
+        </details>
+        <details class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[11px] font-bold uppercase tracking-[0.18em] [&::-webkit-details-marker]:hidden">
+            Details &amp; Care
+            <span class="transition-transform duration-300 group-open:rotate-180">{{ icon("chevron-down", "h-4 w-4") }}</span>
+          </summary>
+          <ul class="pb-5 text-sm leading-relaxed text-mist">
+            {% for item in product.details %}
+              <li class="flex gap-3 py-1"><span class="text-cocoa" aria-hidden="true">/</span>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        <details class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[11px] font-bold uppercase tracking-[0.18em] [&::-webkit-details-marker]:hidden">
+            Shipping &amp; Returns
+            <span class="transition-transform duration-300 group-open:rotate-180">{{ icon("chevron-down", "h-4 w-4") }}</span>
+          </summary>
+          <div class="pb-5 text-sm leading-relaxed text-mist">
+            <p>Free shipping on orders over $75. Standard delivery in 3-5 business days, express available at checkout.</p>
+            <p class="mt-3">Unworn items can be returned within 30 days of delivery for a full refund.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related -->
+  {% if related %}
+  <section class="mt-20" aria-labelledby="related-heading">
+    <div class="flex items-end justify-between gap-6">
+      <h2 id="related-heading" class="font-display text-3xl uppercase leading-none tracking-tight sm:text-4xl">You Might Also Like</h2>
+      <a href="{{ url_for('products.shop', category=product.category) }}" class="link-arrow hidden shrink-0 sm:inline-flex">
+        Shop {{ product.category }} {{ icon("arrow-right", "h-4 w-4 arrow") }}
+      </a>
+    </div>
+    <div class="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+      {% for item in related %}
+        {{ product_card(item, loop.index0) }}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Size guide: jump to and open the Details & Care accordion.
+  document.querySelector("[data-size-guide]")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const details = document.querySelectorAll("details");
+    details.forEach((d, i) => (d.open = i === 1));
+    const target = details[1];
+    if (target) {
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center",
+      });
+    }
+  });
+</script>
+{% endblock %}
