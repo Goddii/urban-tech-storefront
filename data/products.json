@@ -1,0 +1,328 @@
+{
+  "products": [
+    {
+      "slug": "chaos-hoodie",
+      "name": "Chaos Hoodie",
+      "category": "men",
+      "type": "Hoodies",
+      "price": 59.99,
+      "compare_at": null,
+      "tags": ["new"],
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Black", "Cream"],
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Heavyweight 480gsm loopback fleece. Dropped shoulders, boxy cut.",
+      "description": "The Chaos Hoodie is cut from heavyweight 480gsm loopback fleece for a dense, structured drape that holds its shape wear after wear. Dropped shoulders and a boxy silhouette give it that off-duty streetwear stance, while the double-layer hood keeps its collar standing sharp.",
+      "details": [
+        "480gsm loopback cotton fleece",
+        "Double-layer hood with flat drawcords",
+        "Dropped shoulders, boxy fit",
+        "Kangaroo pocket with hidden zip",
+        "Ribbed cuffs and hem"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "court-low-sneaker",
+      "name": "Court Low Sneaker",
+      "category": "men",
+      "type": "Shoes",
+      "price": 49.99,
+      "compare_at": null,
+      "tags": ["bestseller"],
+      "sizes": ["US 8", "US 9", "US 10", "US 11", "US 12"],
+      "colors": ["Triple White"],
+      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Clean court silhouette on a gum outsole. Easy with everything.",
+      "description": "A pared-back court silhouette that goes with every fit. Full-grain leather upper, padded collar, and a vulcanised gum outsole that grips without screaming for attention. Break them in for a week and they fit like they were made for you.",
+      "details": [
+        "Full-grain leather upper",
+        "Vulcanised gum rubber outsole",
+        "Padded collar and tongue",
+        "Removable ortholite insole",
+        "Runs true to size"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "alpine-puffer-vest",
+      "name": "Alpine Puffer Vest",
+      "category": "men",
+      "type": "Outerwear",
+      "price": 69.99,
+      "compare_at": null,
+      "tags": ["new"],
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Olive", "Black"],
+      "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Baffled nylon vest, 90/10 down. Layers over anything.",
+      "description": "The Alpine Puffer Vest layers over hoodies, tees, and everything in between. Baffled recycled nylon shell, 90/10 down fill, and a high collar that keeps the wind off. Packs down small enough to stuff into its own pocket.",
+      "details": [
+        "Recycled nylon shell with DWR finish",
+        "90/10 down fill, 650 fill power",
+        "Two-way front zip",
+        "Packable into chest pocket",
+        "Machine washable"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "varsity-jacket",
+      "name": "Varsity Jacket",
+      "category": "men",
+      "type": "Outerwear",
+      "price": 79.99,
+      "compare_at": null,
+      "tags": ["bestseller"],
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Cream / Cocoa"],
+      "image": "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Wool-blend body, leather-look sleeves. A seasonless staple.",
+      "description": "A varsity cut that never goes out of rotation. Wool-blend body with contrast sleeves, ribbed collar and cuffs, and a satin interior lining. The cream and cocoa colorway keeps it warm without shouting.",
+      "details": [
+        "Wool-blend shell",
+        "Contrast sleeve panels",
+        "Ribbed collar, cuffs, and hem",
+        "Satin interior lining",
+        "Snap front closure"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "oversized-hoodie",
+      "name": "Oversized Hoodie",
+      "category": "women",
+      "type": "Hoodies",
+      "price": 64.99,
+      "compare_at": null,
+      "tags": ["new"],
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["Oat", "Stone"],
+      "image": "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Relaxed through the body, cropped at the hem. Brushed inside.",
+      "description": "Cut intentionally oversized with a cropped hem that sits just below the waist. Brushed-back fleece inside for softness, dropped sleeves for that lived-in drape. The oat colorway was made for warm neutrals.",
+      "details": [
+        "Brushed-back 420gsm fleece",
+        "Cropped, relaxed fit",
+        "Dropped shoulder seams",
+        "Ribbed side panels",
+        "Pre-shrunk"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "raw-denim-jacket",
+      "name": "Raw Denim Jacket",
+      "category": "women",
+      "type": "Outerwear",
+      "price": 74.99,
+      "compare_at": null,
+      "tags": ["bestseller"],
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["Indigo"],
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "14oz selvedge denim. Fades the way it should.",
+      "description": "A classic trucker reworked in 14oz selvedge denim with a slightly elongated body and dropped pockets. Raw at first wear, it breaks in and fades to your exact shape. Buy it snug; it will give.",
+      "details": [
+        "14oz selvedge denim",
+        "Classic trucker silhouette",
+        "Dropped chest pockets",
+        "Corozo buttons",
+        "Wash cold, hang dry"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "cropped-graphic-tee",
+      "name": "Cropped Graphic Tee",
+      "category": "women",
+      "type": "Tees",
+      "price": 29.99,
+      "compare_at": 39.99,
+      "tags": ["sale"],
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["White"],
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Boxy cropped tee with a printed front graphic.",
+      "description": "A heavyweight cropped tee with a boxy body and a screen-printed graphic that holds up to washing. 240gsm cotton keeps the shape, the crop hits right at the waist.",
+      "details": [
+        "240gsm combed cotton",
+        "Screen-printed front graphic",
+        "Boxy, cropped fit",
+        "Ribbed collar",
+        "Pre-shrunk"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "utility-cargo-pant",
+      "name": "Utility Cargo Pant",
+      "category": "men",
+      "type": "Pants",
+      "price": 54.99,
+      "compare_at": null,
+      "tags": ["new"],
+      "sizes": ["30", "32", "34", "36"],
+      "colors": ["Oat", "Black"],
+      "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Four-pocket cargo, tapered leg. Ripstop cotton.",
+      "description": "A tapered utility cargo in ripstop cotton with four box pleat pockets and a cinched ankle. Room through the thigh, clean at the cuff. Built for pockets that actually carry things.",
+      "details": [
+        "Ripstop cotton twill",
+        "Four box pleat pockets",
+        "Tapered leg with cinch",
+        "Adjustable waist tabs",
+        "Heavy gauge zips"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "canvas-bucket-hat",
+      "name": "Canvas Bucket Hat",
+      "category": "accessories",
+      "type": "Hats",
+      "price": 19.99,
+      "compare_at": null,
+      "tags": ["new"],
+      "sizes": ["One Size"],
+      "colors": ["Sand", "Black"],
+      "image": "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Structured cotton canvas. Full brim, all day shade.",
+      "description": "A structured bucket in 12oz cotton canvas with a full brim and a hidden interior pocket. Firm enough to hold its shape, light enough to forget you are wearing it.",
+      "details": [
+        "12oz cotton canvas",
+        "Full 5cm brim",
+        "Interior secret pocket",
+        "Adjustable inner sweatband",
+        "One size fits most"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "retro-shades",
+      "name": "Retro Shades",
+      "category": "accessories",
+      "type": "Eyewear",
+      "price": 24.99,
+      "compare_at": 34.99,
+      "tags": ["sale"],
+      "sizes": ["One Size"],
+      "colors": ["Smoke"],
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Square acetate frame with a smoke gradient lens.",
+      "description": "Square acetate frames with a smoke gradient lens and UV400 protection. Retro proportions, modern build. Comes with a soft pouch and microfiber cloth.",
+      "details": [
+        "Acetate frame",
+        "Smoke gradient lens",
+        "UV400 protection",
+        "Includes pouch and cloth",
+        "One size fits most"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "nylon-crossbody",
+      "name": "Nylon Crossbody",
+      "category": "accessories",
+      "type": "Bags",
+      "price": 34.99,
+      "compare_at": null,
+      "tags": ["new"],
+      "sizes": ["One Size"],
+      "colors": ["Black", "Sand"],
+      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Water-repellent nylon, three compartments, strap included.",
+      "description": "A hands-free crossbody in water-repellent nylon with three compartments and an adjustable webbing strap. Big enough for a phone, wallet, and keys; small enough to stay out of the way.",
+      "details": [
+        "Water-repellent nylon",
+        "Three compartments",
+        "Adjustable webbing strap",
+        "YKK zips",
+        "Wipe clean"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "track-jacket",
+      "name": "Track Jacket",
+      "category": "men",
+      "type": "Outerwear",
+      "price": 59.99,
+      "compare_at": 79.99,
+      "tags": ["sale"],
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Black"],
+      "image": "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+      ],
+      "blurb": "Two-tone ripstop track top with a stand collar.",
+      "description": "A two-tone ripstop track top with a stand collar and full zip. Matte finish, articulated sleeves, and enough stretch to move in. Part of the spring drop, marked down to clear.",
+      "details": [
+        "Ripstop shell with matte finish",
+        "Stand collar, full zip",
+        "Articulated sleeves",
+        "Zip chest pocket",
+        "Stretch side panels"
+      ],
+      "featured": false
+    }
+  ]
+}
