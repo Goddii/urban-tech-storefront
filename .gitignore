@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+
+venv/
+.venv/
+env/
+ENV/
+
+
+skills.json
+
+agents/
+*.md
+
+agents.json
+agents.yaml
+/.agents/skills
