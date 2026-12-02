@@ -6,9 +6,11 @@ import {
   List,
   X,
   ChatCircleText,
+  ShoppingBag,
 } from "@phosphor-icons/react";
 import { categories } from "../data/products.js";
 import { whatsappSupportUrl } from "../lib/catalog.js";
+import { useCart } from "../context/CartContext.jsx";
 
 const storeName = import.meta.env.VITE_STORE_NAME || "URBAN TECH";
 const supportUrl = whatsappSupportUrl(import.meta.env.VITE_WHATSAPP_NUMBER);
@@ -18,6 +20,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const { itemCount } = useCart();
 
   function submitSearch(event) {
     event.preventDefault();
@@ -55,6 +58,11 @@ export function SiteHeader() {
           <Link to="/shop?category=everyday-gadgets">Gadgets</Link>
         </nav>
         <div className="header-actions">
+          <Link className="header-cart" to="/cart" aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}>
+            <ShoppingBag size={19} aria-hidden="true" />
+            <span>Cart</span>
+            {itemCount > 0 && <span className="header-cart-count" aria-hidden="true">{itemCount}</span>}
+          </Link>
           <form className="header-search" onSubmit={submitSearch} role="search">
             <MagnifyingGlass size={18} aria-hidden="true" />
             <label className="sr-only" htmlFor="header-search">Search products</label>

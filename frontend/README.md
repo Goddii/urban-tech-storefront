@@ -1,8 +1,9 @@
 # Storefront frontend
 
 The customer-facing catalogue is a React, Vite and Tailwind CSS application. It
-currently reads sample products from `src/data/products.js`; no backend, login,
-cart or payment flow is included in this phase.
+currently reads products from `src/data/products.js`. The frontend includes a
+local cart and checkout preparation screens, but does not yet submit orders to a
+backend or process payments.
 
 ## Run locally
 
@@ -19,6 +20,22 @@ npm run dev
 Use the full international format for WhatsApp, with no `+` or spaces, for
 example `2547XXXXXXXX`. Product order links are disabled until a valid number is
 configured. Never deploy with the example value.
+
+## Cart and checkout
+
+The cart is saved in browser local storage using product slugs and quantities;
+prices and product details are always read from the current catalogue. Only
+in-stock products with confirmed prices can be added. Products marked "Price on
+request" remain available through their WhatsApp order link and cannot enter
+checkout. Checkout collects delivery details only in the current page session.
+Those details are not saved in local storage and are shared only when the
+customer chooses to continue to WhatsApp.
+
+The M-Pesa STK Push option is shown as coming soon. There are no live payments
+or online order submissions in this frontend phase. The WhatsApp checkout
+message contains the itemized order, contact and delivery details, and asks the
+shop to confirm delivery charges. Do not treat this message as a confirmed
+payment or order.
 
 ## Build and preview
 
@@ -61,6 +78,14 @@ Only flyer prices that were visible are shown as confirmed; other items display
 "Price on request" until the shop confirms their prices. Confirm all prices and
 stock before launch. Best-seller flags are temporary merchandising selections,
 not sales-report data.
+
+When checkout is connected, the backend must receive product slugs, quantities,
+and validated delivery details, then look up current prices and stock and
+calculate any delivery fee itself. It should create a pending order and initiate
+Daraja STK Push server-side, then confirm payment only after validating the
+Daraja callback. Never put Daraja credentials, signing secrets, or payment
+requests in the browser. The browser cart is for convenience only and is not a
+trusted order record.
 
 The homepage hero uses a locally optimized, illustrative headphones photo
 sourced from [Unsplash](https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3).

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, ChatCircleText, ShieldCheck, Truck } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Check, ChatCircleText, ShieldCheck, ShoppingBag, Truck } from "@phosphor-icons/react";
 import ProductCard from "../components/ProductCard.jsx";
 import { PageMeta } from "../components/SiteShell.jsx";
+import { useCart } from "../context/CartContext.jsx";
 import { products } from "../data/products.js";
 import { formatPrice, whatsappOrderUrl } from "../lib/catalog.js";
 
@@ -13,6 +14,8 @@ export default function ProductPage() {
   const product = products.find((item) => item.slug === slug);
   const [selectedImage, setSelectedImage] = useState(0);
   const [showSetupHelp, setShowSetupHelp] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
+  const { addProduct } = useCart();
 
   if (!product) {
     return (
@@ -105,6 +108,19 @@ export default function ProductPage() {
             </div>
 
             <div className="order-actions">
+              {product.price !== null && product.stockStatus === "in-stock" && (
+                <button
+                  type="button"
+                  className="button button-dark add-to-cart-button"
+                  onClick={() => {
+                    addProduct(product);
+                    setAddedToCart(true);
+                  }}
+                >
+                  <ShoppingBag size={19} />
+                  {addedToCart ? "Add another" : "Add to cart"}
+                </button>
+              )}
               {canOrder ? (
                 <a className="button button-whatsapp" href={orderUrl} target="_blank" rel="noreferrer">
                   <ChatCircleText size={20} /> Order on WhatsApp
@@ -119,6 +135,7 @@ export default function ProductPage() {
                   <ChatCircleText size={20} /> {product.stockStatus === "in-stock" ? "Order on WhatsApp" : "Currently unavailable"}
                 </button>
               )}
+              {addedToCart && <p className="cart-added-note" role="status">{product.name} added to your cart.</p>}
               {showSetupHelp && product.stockStatus === "in-stock" && <p className="setup-help" role="status">Set VITE_WHATSAPP_NUMBER in frontend/.env to enable WhatsApp orders.</p>}
               {!orderUrl && product.stockStatus === "in-stock" && (
                 <button className="setup-help-toggle" type="button" onClick={() => setShowSetupHelp((show) => !show)}>

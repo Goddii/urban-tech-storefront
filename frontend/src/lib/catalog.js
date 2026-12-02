@@ -61,6 +61,37 @@ export function whatsappSupportUrl(number) {
   return `https://wa.me/${phone}?text=${encodeURIComponent("Hi, I need help choosing a tech accessory.")}`;
 }
 
+export function normalizeKenyanPhoneNumber(number) {
+  const phone = (number || "").replace(/\D/g, "");
+  const international = phone.startsWith("0") ? `254${phone.slice(1)}` : phone;
+  return /^254[17]\d{8}$/.test(international) ? international : null;
+}
+
+export function checkoutWhatsAppUrl(lines, customer, number) {
+  const phone = normalizeKenyanNumber(number);
+  const customerPhone = normalizeKenyanPhoneNumber(customer.phone);
+  if (!phone || !customerPhone || lines.length === 0) return null;
+  if (lines.some((line) => line.lineTotal === null || line.product.price === null)) return null;
+
+  const subtotal = lines.reduce((total, line) => total + line.lineTotal, 0);
+  const message = [
+    "Hi, I would like to place this order:",
+    ...lines.map(({ product, quantity, lineTotal }) =>
+      `${quantity} x ${product.name} - ${formatPrice(lineTotal)}`,
+    ),
+    `Subtotal: ${formatPrice(subtotal)}`,
+    "Delivery fee: Please confirm before payment.",
+    `Name: ${customer.name.trim()}`,
+    `Phone: ${customerPhone}`,
+    `County: ${customer.county.trim()}`,
+    `Town or area: ${customer.town.trim()}`,
+    `Delivery landmark: ${customer.landmark.trim()}`,
+    "Please confirm availability and delivery charges. Website M-Pesa checkout is not connected yet, so no payment has been made.",
+  ].join("\n");
+
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
 function normalizeKenyanNumber(number) {
   const phone = (number || "").replace(/\D/g, "");
   return /^254\d{9}$/.test(phone) ? phone : null;
