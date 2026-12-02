@@ -35,11 +35,11 @@ public origin when building for deployment. Static hosting must serve
 
 ## Deploy to Vercel
 
-The repository-root `vercel.json` builds this frontend, publishes
-`frontend/dist`, and falls back to the app shell for client-side routes. In the
-Vercel project settings, keep the Root Directory set to the repository root
-(not `frontend`) so that this config file is applied. The configured build and
-install commands use the frontend lockfile.
+Set the Vercel project's Root Directory to `frontend`. The install and build
+commands are `npm ci` and `npm run build`, and the output directory is `dist`.
+Do not prefix these commands with `cd frontend`, because Vercel runs them from
+the configured Root Directory. The root `vercel.json` contains the same
+settings and an app-shell rewrite for client-side routes.
 
 In Vercel, rename the project to `urban-tech` (Project Settings → General) and
 add these Production environment variables before deploying:
