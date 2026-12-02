@@ -33,3 +33,12 @@ skills*.json
 # Ignore Claude skills directory
 .claude/skills/
 .scripts/
+
+# Frontend build output and local configuration
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!frontend/.env.example
+!frontend/README.md
